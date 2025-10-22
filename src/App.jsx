@@ -24,9 +24,9 @@ export default function App() {
             toast.error("Please fill all fields!");
             return;
         }
-        if (maxResults < 1 || maxResults > 100) {
-            toast.error("Max results should be between 1 and 100");
-            return;
+        if (maxResults < 1 || maxResults > 20) {
+        toast.error("Max results should be between 1 and 20");
+        return;
         }
         setLoading(true);
         setResults([]);
@@ -82,13 +82,19 @@ export default function App() {
                     />
                     <input
                         type="number"
-                        placeholder="Max results (1-100)"
+                        placeholder="Max results (1-20)"
                         value={maxResults}
                         min="1"
-                        max="100"
-                        onChange={(e) => setMaxResults(e.target.value)}
+                        max="20"
+                        onChange={(e) => {
+                            const value = Number(e.target.value);
+                            if (value > 20) setMaxResults(20); // cap at 20
+                            else if (value < 1) setMaxResults(1);
+                            else setMaxResults(value);
+                        }}
                         className="w-full p-3 bg-slate-700/50 border border-slate-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all duration-300 placeholder-gray-400"
                     />
+
                     <button
                         type="submit"
                         disabled={loading}
